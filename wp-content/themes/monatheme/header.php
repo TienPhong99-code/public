@@ -17,7 +17,8 @@ if (wp_is_mobile()) {
     $body = 'desktop-detect';
 }
 
-$menu_pc_items = wp_get_nav_menu_object(get_nav_menu_locations()['header-menu-pc']);
+$nav_locations = get_nav_menu_locations();
+$menu_pc_items = !empty($nav_locations['header-menu-pc']) ? wp_get_nav_menu_object($nav_locations['header-menu-pc']) : null;
 $menu_tree = [];
 if (! empty($menu_pc_items)) {
     $menu_pc_items = wp_get_nav_menu_items($menu_pc_items->term_id, ['no_found_rows' => true,]);

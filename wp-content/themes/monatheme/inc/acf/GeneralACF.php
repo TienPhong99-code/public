@@ -86,8 +86,8 @@ add_action('acf/init', function () {
             Tab::make('Tab Header')
                 ->placement('left'),
             TrueFalse::make('Hiển thị header', 'show_header')
-                ->stylized()
-                ->defaultValue(true),
+                ->stylized(),
+              
             Text::make('Link ngôn ngữ VI', 'header_lang_vi')
                 ->helperText('URL trang tiếng Việt, mặc định là trang chủ')
                 ->conditionalLogic([

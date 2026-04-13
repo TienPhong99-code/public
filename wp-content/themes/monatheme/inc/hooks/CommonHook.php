@@ -31,18 +31,19 @@ add_filter('admin_url', function ($url, $path, $blog_id) {
    return $url;
 }, 999, 3);
 
+// Tailwind CDN (browser@4 là JS runtime, không phải CSS)
+add_action('wp_head', function () {
+   echo '<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>' . "\n";
+}, 1);
+
 // Register css
 add_action('wp_enqueue_scripts', function () {
    if (is_404()) {
       wp_enqueue_style('mona-404', MONA_THEME_PATH_URI . '/assets/css/404.css');
    }
    wp_enqueue_style('mona-reset', MONA_THEME_PATH_URI . '/assets/css/reset.css', [], MONA_THEME_VERSION);
-   // Tailwind - CDN cho dev, build cho production
-   if (WP_DEBUG) {
-      // Team dùng CDN khi dev
-      wp_enqueue_style('mona-tailwind-cdn', 'https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4');
-   } else {
-      // Build file khi production
+   // Tailwind - build file khi production
+   if (!WP_DEBUG) {
       wp_enqueue_style('mona-tailwind', MONA_THEME_PATH_URI . '/assets/css/tailwind.output.css', [], MONA_THEME_VERSION);
    }
    wp_enqueue_style('mona-style', MONA_THEME_PATH_URI . '/assets/css/style.css', [], MONA_THEME_VERSION);
