@@ -1,0 +1,24 @@
+# WordPress core
+wp-admin/
+wp-includes/
+wp-*.php
+index.php
+license.txt
+readme.html
+
+# Uploads
+wp-content/uploads/
+wp-content/cache/
+
+# Dependencies
+wp-content/themes/monatheme/node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+
+# Log
+*.log
